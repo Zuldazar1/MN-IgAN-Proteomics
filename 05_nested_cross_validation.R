@@ -101,10 +101,11 @@ for (i in seq_len(outer_nfold)) {
       Protein = xtr[, p],
       eGFR = surv_tr$eGFR,
       Age = surv_tr$Age,
-      Gender = surv_tr$Gender
+      Gender = surv_tr$Gender,
+      UTP24 = clin_tr$UTP24
     )
     
-    fit <- coxph(Surv(time_years, event) ~ Protein + eGFR + Age + Gender, data = dat)
+    fit <- coxph(Surv(time_years, event) ~ Protein + eGFR + Age + Gender + UTP24, data = dat)
     s <- summary(fit)
     
     data.table(

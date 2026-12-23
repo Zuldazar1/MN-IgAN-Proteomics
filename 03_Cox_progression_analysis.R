@@ -12,7 +12,7 @@ proteomics_scaled <- cbind(
   as.data.table(protein_matrix)
 )
 
-# Cox regression adjusted for baseline eGFR, age and sex
+# Cox regression adjusted for baseline eGFR, age, and 24hUTP
 cox_results <- vector("list", length(candidate_proteins))
 
 for (i in seq_along(candidate_proteins)) {
@@ -22,9 +22,9 @@ for (i in seq_along(candidate_proteins)) {
   
   dat <- copy(cox_clinical[match(sample_ids, ID)])
   dat[, Protein := expr]
-  dat <- dat[complete.cases(time_years, event, Protein, eGFR, Age, Gender)]
+  dat <- dat[complete.cases(time_years, event, Protein, eGFR, Age, Gender, UTP24)]
   
-  fit <- coxph(Surv(time_years, event) ~ Protein + eGFR + Age + Gender, data = dat)
+  fit <- coxph(Surv(time_years, event) ~ Protein + eGFR + Age + Gender + UTP24, data = dat)
   s <- summary(fit)
   co <- s$coefficients["Protein", ]
   ci <- s$conf.int["Protein", ]
